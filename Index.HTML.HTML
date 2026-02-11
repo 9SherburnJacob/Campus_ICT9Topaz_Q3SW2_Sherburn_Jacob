@@ -8,47 +8,94 @@
 </head>
 <body>
     <style>
-        
-        body{
-            background-image: url(https://images.rawpixel.com/image_800/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvdjEwMTYtYy0wOF8xLWtzaDZtemEzLmpwZw.jpg);
+        body {
+            background-image: url('https://images.rawpixel.com/image_800/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvdjEwMTYtYy0wOF8xLWtzaDZtemEzLmpwZw.jpg');
             background-repeat: no-repeat;
             background-size: cover;
         }
-        form{
+        form {
             background-color: rgb(0, 0, 0);
-            width: 500px;
+            width: 700px;
+            height: 300px;
         }
-
-
-
     </style>
     
-<nav class="navbar navbar-expand-lg navbar-light bg-dark">
-  <div class="container-fluid text-center text-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid text-center text-light">
+            <h1>Product Locator</h1>
+        </div>
+    </nav>
+    <br><br>
 
-    <h1>Product Locator</h1>
-    </div>
-    <br>
-</nav>
-<br><br>
+    <center>
+    <form>
+        <div class="text-light text-center">
+            <h3>Want a gaming laptop?</h3>
+            <br>
+            <h3>Enter your budget right here and we'll find something for you!</h3>
+            <br>
+            <input type="number" id="searchInput" class="form-control" placeholder="Enter here your budget...">
+            <br>
+            <span class="d-flex justify-content-center">
+                <button type="button" class="btn btn-success" onclick="locateProduct()">Enter here!</button>
+            </span>
+        </div>
+        <p class="largebreak"></p>
+        <div id="discBox" class="text-light"></div>
+    </form>
+    </center>
 
-<center>
-<form>
-    <div class="text-light text-center">
-    <h3>Want a gaming laptop?</h3>
-    <br>
-    <h3>Enter your budget right here and we'll find something for you!</h3>
-    <br>
-    <input type="number" id="numbbox" class="form-control" placeholder="Enter here...">
-    <br>
-    <span class="d-flex justify-content-center"><button type="submit" class="btn btn-success" onclick=""> button </button></span>
-    </div>
-</form>
-</center>
-<script>
+    <script>
+        let products = [
+            { name: "ACER", price: 51999 },
+            { name: "HP", price: 82990 },
+            { name: "ASUS", price: 48990 },
+            { name: "Lenovo", price: 65999 },
+            { name: "MSI", price: 42500 },
+        ];
 
+        function renderProducts(list) {
+            let ul = document.getElementById("productList");
+            ul.innerHTML = "";
+            list.forEach(function(p) {
+                ul.innerHTML += '<li class="list-group-item d-flex justify-content-between align-items-center">' +
+                    '<span>' + p.name + ' - $' + p.price.toLocaleString() + '</span>' +
+                    '</li>';
+            });
+        }
 
-</script>
+        function locateProduct() {
+            let inputValue = document.getElementById("searchInput").value;
+            let discBox = document.getElementById("discBox");
+            discBox.textContent = "";
 
+            let searchPrice = Number(inputValue);
+            let result = products.filter(function(p) {
+                return p.price <= searchPrice;
+            });
+
+            let count = result.length;
+            renderProducts(result);
+
+            if (count > 0) {
+                let discountRate = 0.5;
+                let discMessage = "";
+                result.forEach(function(p) {
+                    let discountAmount = p.price * discountRate;
+                    let discountPrice = p.price - discountAmount;
+                    discMessage += p.name + " has a 50% off discount! It's now $" + discountPrice.toLocaleString() + " ";
+                });
+                discBox.textContent = discMessage;
+            }
+        }
+
+        function showAllProducts() {
+            document.getElementById("discBox").textContent = "Discounts unapplied. Showing all products.";
+            renderProducts(products);
+        }
+        showAllProducts();
+    </script>
+
+    <ul id="productList" class="list-group mx-auto" style="width: 700px;"></ul>
 </body>
 </html>
